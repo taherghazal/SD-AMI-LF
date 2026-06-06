@@ -1,0 +1,32 @@
+project:
+  name: sd-ami-lf
+  dataset: uk-dale
+  target: whole_house_load
+  horizon_minutes: 60
+  input_window_minutes: 180
+  sampling_seconds: 6
+privacy:
+  scheme: threshold_elgamal_sim
+  threshold_t: 3
+  total_parties: 5
+  key_sharing: shamir
+fog:
+  anomaly_detection: rolling_zscore
+  smoothing: ema
+  feature_set:
+    - lag_features
+    - rolling_mean
+    - rolling_std
+    - hour_of_day
+    - day_of_week
+model:
+  name: tft_hybrid
+  hidden_size: 64
+  attention_heads: 4
+  dropout: 0.1
+  batch_size: 64
+  max_epochs: 20
+baselines:
+  - lstm
+  - persistence
+  - ar_like
